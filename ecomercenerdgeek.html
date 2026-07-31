@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NerdVerse Store | Camisetas, Moletons e Adesivos Geeks</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        geek: {
+                            bg: '#0B0F19',
+                            card: '#131B2E',
+                            border: '#1E293B',
+                            accent: '#8B5CF6',
+                            cyan: '#06B6D4',
+                            pink: '#EC4899',
+                            gold: '#F59E0B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Rajdhani', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-tech {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        .glow-purple {
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.35);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.35);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+        }
+        .neon-text-purple {
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B5CF6;
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(139, 92, 246, 0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-geek-bg text-gray-100 flex flex-col min-h-screen selection:bg-purple-600 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-purple-900 via-indigo-900 to-pink-900 text-xs py-2 px-4 text-center font-medium tracking-wide border-b border-purple-500/20 flex justify-between items-center">
+        <div class="hidden sm:block text-purple-200">
+            <i class="fa-solid fa-gamepad mr-1 text-cyan-400"></i> BEM-VINDO AO MULTIVERSO GEEK!
+        </div>
+        <div class="mx-auto sm:mx-0 font-semibold text-white">
+            🚀 FRETE GRÁTIS ACIMA DE R$ 199 | USE O CUPOM: <span class="bg-purple-600/60 px-2 py-0.5 rounded border border-purple-400 text-cyan-300">GEEK10</span>
+        </div>
+        <div class="hidden md:flex gap-4 text-gray-300 text-xs">
+            <a href="#" class="hover:text-cyan-400 transition"><i class="fa-solid fa-location-dot text-purple-400 mr-1"></i> Rastrear Pedido</a>
+            <a href="#" class="hover:text-cyan-400 transition"><i class="fa-solid fa-headset text-purple-400 mr-1"></i> Suporte</a>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-geek-bg/90 backdrop-blur-md border-b border-geek-border transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <a href="#" class="flex items-center gap-2 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-code text-xl"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-tech text-2xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-cyan-400 to-pink-500">
+                                NERD<span class="text-white">VERSE</span>
+                            </span>
+                            <span class="text-[10px] tracking-widest text-gray-400 uppercase font-semibold">Cloth & Geek Stuff</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Desktop Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+                    <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Buscar por estampas, animes, jogos, heróis..." 
+                        class="w-full bg-geek-card text-sm text-gray-200 placeholder-gray-500 rounded-full py-2.5 pl-10 pr-10 border border-geek-border focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400 text-sm"></i>
+                </div>
+
+                <!-- Action Icons -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Wishlist Button -->
+                    <button onclick="toggleWishlistDrawer()" class="p-2.5 rounded-xl text-gray-300 hover:text-pink-400 hover:bg-geek-card relative transition">
+                        <i class="fa-regular fa-heart text-xl"></i>
+                        <span id="wishlistCount" class="absolute -top-1 -right-1 bg-pink-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-geek-bg">0</span>
+                    </button>
+
+                    <!-- Cart Trigger Button -->
+                    <button onclick="toggleCartDrawer()" class="p-2.5 rounded-xl bg-purple-600/20 text-purple-300 hover:bg-purple-600 hover:text-white relative transition flex items-center gap-2 px-3 border border-purple-500/30">
+                        <i class="fa-solid fa-cart-shopping text-lg"></i>
+                        <span class="hidden sm:inline font-semibold text-sm">Carrinho</span>
+                        <span id="cartCount" class="bg-cyan-500 text-gray-950 font-extrabold text-xs px-2 py-0.5 rounded-full">0</span>
+                    </button>
+
+                    <!-- User Profile -->
+                    <button onclick="showToast('Área de login em desenvolvimento!')" class="hidden sm:flex items-center justify-center w-10 h-10 rounded-xl bg-geek-card border border-geek-border text-gray-300 hover:text-cyan-400 hover:border-cyan-500 transition">
+                        <i class="fa-regular fa-user text-lg"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. BANNER SECTION (Top of sketch) -->
+    <section id="banner" class="relative overflow-hidden bg-grid-pattern py-10 md:py-16 border-b border-geek-border">
+        <div class="absolute top-1/4 left-10 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-cyan-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Hero Banner Container -->
+            <div class="relative bg-gradient-to-r from-purple-950/80 via-geek-card to-indigo-950/80 rounded-3xl p-6 sm:p-10 border border-purple-500/40 shadow-2xl overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-900/50 border border-purple-500/40 text-purple-300 text-xs font-semibold uppercase tracking-wider">
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span> BANNER PRINCIPAL & COLEÇÃO 2026
+                        </div>
+                        
+                        <h1 class="font-tech text-3xl sm:text-5xl lg:text-6xl font-black leading-none tracking-tight text-white">
+                            VISTA SEU <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-cyan-400 to-pink-500">MODO LENDÁRIO</span>
+                        </h1>
+                        
+                        <p class="text-gray-300 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Estampas exclusivas de cultura pop, dev, games, animes e universo sci-fi com caimento perfeito em algodão penteado premium.
+                        </p>
+
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#camisas" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm tracking-wide shadow-lg glow-purple transition transform hover:-translate-y-1 flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-down"></i> VER DESTAQUES
+                            </a>
+                            <a href="#categorias-inferior" class="px-8 py-3.5 rounded-xl bg-geek-bg border border-geek-border hover:border-cyan-500 text-gray-200 hover:text-cyan-400 font-bold text-sm tracking-wide transition flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group"></i> NOSSAS CATEGORIAS
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 relative hidden sm:block">
+                        <div class="relative mx-auto max-w-sm rounded-2xl overflow-hidden border border-cyan-500/30 shadow-2xl group">
+                            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Banner Geek" 
+                                 class="w-full h-72 object-cover object-top transition duration-500 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-geek-bg via-transparent to-transparent opacity-90"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest">Lançamento Oficial</span>
+                                <h3 class="font-bold text-lg text-white">Camiseta Cyber Synthwave</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. CAMISA 1, CAMISA 2, CAMISA 3 SECTION (Middle of sketch) -->
+    <section id="camisas" class="py-14 bg-slate-950/60 border-b border-geek-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest">[ Destaques da Semanas ]</span>
+                <h2 class="font-tech text-3xl sm:text-4xl font-extrabold text-white mt-1">
+                    CAMISETAS EM DESTAQUE
+                </h2>
+                <p class="text-gray-400 text-xs sm:text-sm mt-1">
+                    As estampas geeks mais vendidas no multiverso esta semana
+                </p>
+            </div>
+
+            <!-- 3 Columns for CAMISA 1, CAMISA 2, CAMISA 3 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- CAMISA 1 -->
+                <div class="group bg-geek-card rounded-2xl border border-geek-border hover:border-purple-500/80 transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-lg hover:shadow-purple-500/20 hover:-translate-y-1">
+                    <div>
+                        <div class="relative overflow-hidden bg-slate-900 h-80">
+                            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=80" 
+                                 alt="CAMISA 1" 
+                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            
+                            <span class="absolute top-3 left-3 bg-purple-900/80 backdrop-blur-md text-purple-200 border border-purple-500/30 text-xs font-mono font-bold px-3 py-1 rounded-full">
+                                CAMISA 1
+                            </span>
+
+                            <button onclick="toggleWishlist(1)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-geek-bg/80 backdrop-blur-md text-gray-300 hover:text-pink-500 flex items-center justify-center transition">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mb-2">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-gray-400 ml-1 font-semibold">(4.9)</span>
+                            </div>
+
+                            <h3 class="font-tech text-2xl font-bold text-white group-hover:text-purple-300 transition">
+                                CAMISA 1 - Cyberpunk Synthwave
+                            </h3>
+                            <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                                Estampa retrô-futurista em silk-screen de altíssima durabilidade sobre malha 100% algodão.
+                            </p>
+
+                            <div class="mt-4 flex items-baseline gap-3">
+                                <span class="font-tech text-2xl font-bold text-cyan-400">R$ 89,90</span>
+                                <span class="text-xs text-gray-500 line-through">R$ 119,90</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 pt-0">
+                        <button onclick="addToCart(1)" class="w-full py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-cart-plus"></i> Adicionar Camisa 1
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CAMISA 2 -->
+                <div class="group bg-geek-card rounded-2xl border border-geek-border hover:border-cyan-500/80 transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-lg hover:shadow-cyan-500/20 hover:-translate-y-1">
+                    <div>
+                        <div class="relative overflow-hidden bg-slate-900 h-80">
+                            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=700&q=80" 
+                                 alt="CAMISA 2" 
+                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            
+                            <span class="absolute top-3 left-3 bg-cyan-900/80 backdrop-blur-md text-cyan-200 border border-cyan-500/30 text-xs font-mono font-bold px-3 py-1 rounded-full">
+                                CAMISA 2
+                            </span>
+
+                            <button onclick="toggleWishlist(2)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-geek-bg/80 backdrop-blur-md text-gray-300 hover:text-pink-500 flex items-center justify-center transition">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mb-2">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                                <span class="text-gray-400 ml-1 font-semibold">(4.8)</span>
+                            </div>
+
+                            <h3 class="font-tech text-2xl font-bold text-white group-hover:text-cyan-300 transition">
+                                CAMISA 2 - Fullstack Dev 404
+                            </h3>
+                            <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                                A clássica camiseta para programadores e desenvolvedores que transformam café em código fonte.
+                            </p>
+
+                            <div class="mt-4 flex items-baseline gap-3">
+                                <span class="font-tech text-2xl font-bold text-cyan-400">R$ 79,90</span>
+                                <span class="text-xs text-gray-500 line-through">R$ 99,90</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 pt-0">
+                        <button onclick="addToCart(2)" class="w-full py-3.5 bg-cyan-600 hover:bg-cyan-500 text-gray-950 font-extrabold rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-cart-plus"></i> Adicionar Camisa 2
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CAMISA 3 -->
+                <div class="group bg-geek-card rounded-2xl border border-geek-border hover:border-pink-500/80 transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-lg hover:shadow-pink-500/20 hover:-translate-y-1">
+                    <div>
+                        <div class="relative overflow-hidden bg-slate-900 h-80">
+                            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=80" 
+                                 alt="CAMISA 3" 
+                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            
+                            <span class="absolute top-3 left-3 bg-pink-900/80 backdrop-blur-md text-pink-200 border border-pink-500/30 text-xs font-mono font-bold px-3 py-1 rounded-full">
+                                CAMISA 3
+                            </span>
+
+                            <button onclick="toggleWishlist(7)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-geek-bg/80 backdrop-blur-md text-gray-300 hover:text-pink-500 flex items-center justify-center transition">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mb-2">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-gray-400 ml-1 font-semibold">(5.0)</span>
+                            </div>
+
+                            <h3 class="font-tech text-2xl font-bold text-white group-hover:text-pink-300 transition">
+                                CAMISA 3 - Anime Dark Fantasy
+                            </h3>
+                            <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                                Design de anime com visual sombrio e detalhes vibrantes em alta definição gráfica.
+                            </p>
+
+                            <div class="mt-4 flex items-baseline gap-3">
+                                <span class="font-tech text-2xl font-bold text-cyan-400">R$ 84,90</span>
+                                <span class="text-xs text-gray-500 line-through">R$ 109,90</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 pt-0">
+                        <button onclick="addToCart(7)" class="w-full py-3.5 bg-pink-600 hover:bg-pink-500 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-cart-plus"></i> Adicionar Camisa 3
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 3. VER TODAS BUTTON (Center pill button from sketch) -->
+            <div class="mt-12 text-center">
+                <button onclick="toggleFullCatalog()" id="btnVerTodas" class="inline-flex items-center gap-3 px-12 py-5 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white font-tech text-2xl font-extrabold uppercase tracking-wider shadow-2xl glow-purple transform hover:scale-105 transition">
+                    <i class="fa-solid fa-layer-group"></i> VER TODAS AS CAMISETAS
+                </button>
+            </div>
+
+            <!-- Expandable Catalog Section -->
+            <div id="fullCatalog" class="hidden mt-12 pt-12 border-t border-geek-border">
+                <div class="text-center mb-8">
+                    <span class="text-pink-400 font-mono text-xs uppercase tracking-widest">[ Catálogo Completo ]</span>
+                    <h3 class="font-tech text-3xl font-bold text-white mt-1">TODAS AS ESTAMPAS DA LOJA</h3>
+                </div>
+                <div id="extraProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. CAT 1, CAT 2, CAT 3 CATEGORIES SECTION (Bottom of sketch) -->
+    <section id="categorias-inferior" class="py-16 bg-geek-bg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-purple-400 font-mono text-xs uppercase tracking-widest">[ Categorias Principais ]</span>
+                <h2 class="font-tech text-3xl sm:text-4xl font-extrabold text-white mt-1">
+                    EXPLORE POR CATEGORIA
+                </h2>
+                <p class="text-gray-400 text-xs sm:text-sm mt-1">
+                    Escolha o departamento desejado abaixo para filtrar os produtos do nosso multiverso geek
+                </p>
+            </div>
+
+            <!-- Bottom 3 Categories Grid: CAT 01, CAT 02, CAT 03 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- CAT 01: CAMISETAS -->
+                <div onclick="filterCategoryAndScroll('Camisetas')" class="group cursor-pointer bg-geek-card rounded-2xl border border-geek-border hover:border-purple-500/80 transition-all duration-300 overflow-hidden relative shadow-lg hover:shadow-purple-500/20 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div class="p-6 relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-purple-900/80 text-purple-200 border border-purple-500/40 font-mono text-xs px-3.5 py-1 rounded-full font-bold">
+                                CAT 01
+                            </span>
+                            <span class="text-xs text-gray-400 font-mono">+120 modelos</span>
+                        </div>
+                        <h3 class="font-tech text-3xl font-black text-white group-hover:text-purple-400 transition">
+                            CAMISETAS
+                        </h3>
+                        <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                            Malha 100% algodão penteado com estampas exclusivas de animes, dev, games e sci-fi.
+                        </p>
+                    </div>
+
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=700&q=80" 
+                             alt="CAT 01 - Camisetas" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-geek-card via-geek-card/40 to-transparent"></div>
+                        <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between text-xs font-bold text-purple-300 group-hover:text-cyan-400 transition">
+                            <span>Ver Camisetas (CAT 01)</span>
+                            <i class="fa-solid fa-arrow-right transition transform group-hover:translate-x-2"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CAT 02: MOLETONS -->
+                <div onclick="filterCategoryAndScroll('Moletons')" class="group cursor-pointer bg-geek-card rounded-2xl border border-geek-border hover:border-cyan-500/80 transition-all duration-300 overflow-hidden relative shadow-lg hover:shadow-cyan-500/20 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div class="p-6 relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-cyan-900/80 text-cyan-200 border border-cyan-500/40 font-mono text-xs px-3.5 py-1 rounded-full font-bold">
+                                CAT 02
+                            </span>
+                            <span class="text-xs text-gray-400 font-mono">+45 modelos</span>
+                        </div>
+                        <h3 class="font-tech text-3xl font-black text-white group-hover:text-cyan-400 transition">
+                            MOLETONS
+                        </h3>
+                        <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                            Moletons macios com capuz forrado e bolso canguru. Ideais para madrugadas no setup.
+                        </p>
+                    </div>
+
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80" 
+                             alt="CAT 02 - Moletons" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-geek-card via-geek-card/40 to-transparent"></div>
+                        <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between text-xs font-bold text-cyan-300 group-hover:text-pink-400 transition">
+                            <span>Ver Moletons (CAT 02)</span>
+                            <i class="fa-solid fa-arrow-right transition transform group-hover:translate-x-2"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CAT 03: ADESIVOS -->
+                <div onclick="filterCategoryAndScroll('Adesivos')" class="group cursor-pointer bg-geek-card rounded-2xl border border-geek-border hover:border-pink-500/80 transition-all duration-300 overflow-hidden relative shadow-lg hover:shadow-pink-500/20 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div class="p-6 relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-pink-900/80 text-pink-200 border border-pink-500/40 font-mono text-xs px-3.5 py-1 rounded-full font-bold">
+                                CAT 03
+                            </span>
+                            <span class="text-xs text-gray-400 font-mono">+200 packs</span>
+                        </div>
+                        <h3 class="font-tech text-3xl font-black text-white group-hover:text-pink-400 transition">
+                            ADESIVOS
+                        </h3>
+                        <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                            Stickers em vinil impermeável recortados a laser para personalizar notebook e setup.
+                        </p>
+                    </div>
+
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1572375992501-4b0892d50c69?auto=format&fit=crop&w=700&q=80" 
+                             alt="CAT 03 - Adesivos" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-geek-card via-geek-card/40 to-transparent"></div>
+                        <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between text-xs font-bold text-pink-300 group-hover:text-purple-400 transition">
+                            <span>Ver Adesivos (CAT 03)</span>
+                            <i class="fa-solid fa-arrow-right transition transform group-hover:translate-x-2"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BADGES -->
+    <section class="py-10 bg-slate-950/80 border-t border-b border-geek-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-geek-card/50 border border-geek-border">
+                    <div class="w-12 h-12 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Entrega Rápida</h4>
+                        <p class="text-xs text-gray-400">Enviamos para todo o Brasil</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-geek-card/50 border border-geek-border">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-600/20 text-cyan-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Parcelamento</h4>
+                        <p class="text-xs text-gray-400">Até 10x sem juros no cartão</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-geek-card/50 border border-geek-border">
+                    <div class="w-12 h-12 rounded-xl bg-pink-600/20 text-pink-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Troca Grátis</h4>
+                        <p class="text-xs text-gray-400">Até 30 dias após o recebimento</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-geek-card/50 border border-geek-border">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">100% Seguro</h4>
+                        <p class="text-xs text-gray-400">Criptografia SSL de ponta</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-geek-bg text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-purple-600 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <span class="font-tech text-xl font-bold text-white">NERDVERSE</span>
+                </div>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Sua loja de vestuário geek, camisetas nerds, moletons e adesivos no Brasil.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white mb-4 text-xs font-mono uppercase tracking-wider">Categorias Do Site</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#camisas" class="hover:text-purple-400 transition">Camisetas (CAT 01)</a></li>
+                    <li><a href="#categorias-inferior" class="hover:text-cyan-400 transition">Moletons (CAT 02)</a></li>
+                    <li><a href="#categorias-inferior" class="hover:text-pink-400 transition">Adesivos (CAT 03)</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white mb-4 text-xs font-mono uppercase tracking-wider">Ajuda & Suporte</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#" class="hover:text-white transition">Tabela de Tamanhos</a></li>
+                    <li><a href="#" class="hover:text-white transition">Política de Trocas</a></li>
+                    <li><a href="#" class="hover:text-white transition">Prazos de Frete</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white mb-4 text-xs font-mono uppercase tracking-wider">Pagamento</h4>
+                <div class="flex flex-wrap gap-3 text-gray-400 text-2xl">
+                    <i class="fa-brands fa-cc-visa hover:text-white"></i>
+                    <i class="fa-brands fa-cc-mastercard hover:text-white"></i>
+                    <i class="fa-solid fa-pix hover:text-emerald-400"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-slate-950 py-6 border-t border-geek-border/60 text-center text-xs text-gray-500">
+            &copy; 2026 NerdVerse Store | Layout desenvolvido com base na sua estrutura de wireframe.
+        </div>
+    </footer>
+
+    <!-- SLIDE-OVER CART DRAWER -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity" onclick="toggleCartDrawer()"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-geek-bg border-l border-geek-border p-6 flex flex-col justify-between shadow-2xl">
+                <div>
+                    <div class="flex items-center justify-between border-b border-geek-border pb-4">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-bag-shopping text-purple-400 text-xl"></i>
+                            <h3 class="font-tech text-xl font-bold text-white">SEU CARRINHO GEEK</h3>
+                        </div>
+                        <button onclick="toggleCartDrawer()" class="text-gray-400 hover:text-white text-xl">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div id="cartItemsList" class="my-6 space-y-4 max-h-[55vh] overflow-y-auto pr-1">
+                        <!-- Dynamic Cart items -->
+                    </div>
+                </div>
+
+                <div class="border-t border-geek-border pt-4 space-y-4">
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex justify-between text-gray-400">
+                            <span>Subtotal</span>
+                            <span id="cartSubtotal" class="text-white font-semibold">R$ 0,00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Frete Estimado</span>
+                            <span class="text-emerald-400 font-semibold">GRÁTIS</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-white font-bold pt-2 border-t border-geek-border">
+                            <span>Total</span>
+                            <span id="cartTotal" class="text-cyan-400 font-tech text-xl">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <button onclick="checkout()" class="w-full py-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm tracking-wide shadow-lg transition">
+                        FINALIZAR COMPRA <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-gradient-to-r from-purple-600 to-cyan-600 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/20 animate-bounce">
+        <i class="fa-solid fa-circle-check text-xl"></i>
+        <span id="toastMsg" class="text-xs font-semibold">Item adicionado!</span>
+    </div>
+
+    <script>
+        // Data Store
+        const products = [
+            { id: 1, title: "Camisa 1 - Cyberpunk Synthwave", category: "Camisetas", price: 89.90, oldPrice: 119.90, image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=80" },
+            { id: 2, title: "Camisa 2 - Fullstack Dev 404", category: "Camisetas", price: 79.90, oldPrice: 99.90, image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=700&q=80" },
+            { id: 3, title: "Moletom Oversized Space Odyssey (CAT 02)", category: "Moletons", price: 189.90, oldPrice: 229.90, image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80" },
+            { id: 4, title: "Moletom Hooded Retro Arcade (CAT 02)", category: "Moletons", price: 199.90, oldPrice: 249.90, image: "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=700&q=80" },
+            { id: 5, title: "Pack 15 Adesivos Programming (CAT 03)", category: "Adesivos", price: 29.90, oldPrice: 45.00, image: "https://images.unsplash.com/photo-1572375992501-4b0892d50c69?auto=format&fit=crop&w=700&q=80" },
+            { id: 6, title: "Pack 20 Adesivos Retro Gaming (CAT 03)", category: "Adesivos", price: 34.90, oldPrice: 49.90, image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=80" },
+            { id: 7, title: "Camisa 3 - Anime Dark Fantasy", category: "Camisetas", price: 84.90, oldPrice: 109.90, image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=80" }
+        ];
+
+        let cart = [];
+        let wishlist = [];
+
+        // Toggle Full Catalog under VER TODAS button
+        function toggleFullCatalog() {
+            const catalog = document.getElementById('fullCatalog');
+            const btn = document.getElementById('btnVerTodas');
+            
+            if (catalog.classList.contains('hidden')) {
+                catalog.classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-chevron-up"></i> RECOLHER CATÁLOGO`;
+                renderExtraProducts(products);
+                catalog.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                catalog.classList.add('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-layer-group"></i> VER TODAS AS CAMISETAS`;
+            }
+        }
+
+        // Render products into extra view
+        function renderExtraProducts(items) {
+            const container = document.getElementById('extraProductsGrid');
+            container.innerHTML = '';
+            
+            items.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'bg-geek-card rounded-2xl border border-geek-border p-4 flex flex-col justify-between hover:border-purple-500 transition';
+                card.innerHTML = `
+                    <div>
+                        <img src="${p.image}" class="w-full h-48 object-cover rounded-xl mb-3">
+                        <span class="text-[10px] font-mono text-cyan-400 bg-slate-900 px-2 py-0.5 rounded border border-cyan-500/30">${p.category}</span>
+                        <h4 class="font-bold text-sm text-white mt-2">${p.title}</h4>
+                        <div class="text-lg font-tech font-bold text-cyan-400 mt-2">R$ ${p.price.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <button onclick="addToCart(${p.id})" class="w-full mt-3 py-2 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-lg text-xs transition">
+                        + Carrinho
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Filter category from bottom cards
+        function filterCategoryAndScroll(categoryName) {
+            const catalog = document.getElementById('fullCatalog');
+            const btn = document.getElementById('btnVerTodas');
+            
+            catalog.classList.remove('hidden');
+            btn.innerHTML = `<i class="fa-solid fa-chevron-up"></i> RECOLHER CATÁLOGO`;
+
+            const filtered = products.filter(p => p.category.toLowerCase() === categoryName.toLowerCase());
+            renderExtraProducts(filtered);
+
+            catalog.scrollIntoView({ behavior: 'smooth' });
+            showToast(`Filtrando produtos pela categoria: ${categoryName}`);
+        }
+
+        // Cart Drawer
+        function toggleCartDrawer() {
+            document.getElementById('cartDrawer').classList.toggle('hidden');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${product.title}" adicionado ao carrinho!`);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.reduce((acc, i) => acc + i.quantity, 0);
+            const list = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotal');
+            const subtotalEl = document.getElementById('cartSubtotal');
+
+            if (cart.length === 0) {
+                list.innerHTML = `<p class="text-center text-gray-500 py-8 text-xs">Seu carrinho está vazio.</p>`;
+                totalEl.innerText = 'R$ 0,00';
+                subtotalEl.innerText = 'R$ 0,00';
+                return;
+            }
+
+            list.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                const div = document.createElement('div');
+                div.className = 'flex items-center gap-3 bg-geek-card p-3 rounded-xl border border-geek-border';
+                div.innerHTML = `
+                    <img src="${item.image}" class="w-12 h-12 object-cover rounded-lg">
+                    <div class="flex-1 min-w-0">
+                        <h5 class="text-xs font-bold text-white truncate">${item.title}</h5>
+                        <span class="text-xs text-cyan-400 font-bold">R$ ${item.price.toFixed(2).replace('.', ',')}</span>
+                    </div>
+                    <span class="text-xs font-bold text-purple-300">x${item.quantity}</span>
+                `;
+                list.appendChild(div);
+            });
+
+            totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            subtotalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        function toggleWishlist(id) {
+            if (wishlist.includes(id)) {
+                wishlist = wishlist.filter(i => i !== id);
+                showToast('Removido da lista de desejos.');
+            } else {
+                wishlist.push(id);
+                showToast('Salvo na sua lista de desejos!');
+            }
+            document.getElementById('wishlistCount').innerText = wishlist.length;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Adicione itens antes de finalizar a compra!');
+                return;
+            }
+            showToast('Pedido concluído com sucesso! Obrigado.');
+            cart = [];
+            updateCartUI();
+            toggleCartDrawer();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        function handleSearch() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            if (q.length > 1) {
+                const catalog = document.getElementById('fullCatalog');
+                catalog.classList.remove('hidden');
+                const filtered = products.filter(p => p.title.toLowerCase().includes(q));
+                renderExtraProducts(filtered);
+            }
+        }
+    </script>
+</body>
+</html>
